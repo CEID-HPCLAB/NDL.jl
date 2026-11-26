@@ -1,5 +1,8 @@
 # pndlDiff.jl
 
+[![Julia](https://img.shields.io/badge/Julia-1.12-purple?logo=julia&logoColor=white)](https://julialang.org)
+![HPC](https://img.shields.io/badge/High--Performance%20Computing-HPC-green)
+
 A Julia-native reimplementation of **PNDL (Parallel Numerical Differentiation Library)** from [`cselab/pi4u`](https://github.com/cselab/pi4u/tree/master/derivatives/pndl), built for **black-box scientific and engineering simulations** where automatic differentiation is unavailable and function evaluations must be distributed across multicore workstations or MPI clusters.
 
 Distributed shared/distributed-memory execution is powered by [**Torcalia.jl**](https://github.com/CEID-HPCLAB/Torcalia.jl) (an MPI + Threads Asynchronous Many-Task runtime inspired by `TORC`).
