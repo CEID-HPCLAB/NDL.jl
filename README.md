@@ -2,6 +2,7 @@
 
 [![Julia](https://img.shields.io/badge/Julia-1.12-purple?logo=julia&logoColor=white)](https://julialang.org)
 ![HPC](https://img.shields.io/badge/High--Performance%20Computing-HPC-green)
+[![License: GPL v2](https://img.shields.io/badge/License-GPL_v2-blue.svg)](COPYING)
 
 A Julia-native reimplementation of **PNDL (Parallel Numerical Differentiation Library)** from [`CEID-HPCLAB/pi4u`](https://github.com/CEID-HPCLAB/pi4u/tree/main/derivatives/pndl), built for **black-box scientific and engineering simulations** where automatic differentiation is unavailable and function evaluations must be distributed across multicore workstations or MPI clusters.
 
@@ -33,7 +34,7 @@ Distributed shared/distributed-memory execution is powered by [**Torcalia.jl**](
 `pndlDiff.jl` requires **Julia 1.11 or 1.12** and a local checkout of [`Torcalia.jl`](https://github.com/CEID-HPCLAB/Torcalia.jl).
 
 ```bash
-git clone [https://github.com/CEID-HPCLAB/Torcalia.jl.git](https://github.com/CEID-HPCLAB/Torcalia.jl.git)
+git clone https://github.com/CEID-HPCLAB/Torcalia.jl.git
 ```
 
 From the root of `pndlDiff.jl`, open `julia --project=.` and link `Torcalia`:
@@ -179,4 +180,8 @@ mpiexec -np 4 julia --project=. --threads 3,0 benchmarks/rosen.jl
 
 ## Acknowledgments
 
-Based on the original **PNDL** library, which is part of the [pi4u](https://github.com/CEID-HPCLAB/pi4u) framework (`CEID-HPCLAB/pi4u/tree/main/derivatives/pndl`), by Panagiotis Hadjidoukas, P. Angelikopoulos, C. Voglis, D. G. Papageorgiou, I. E. Lagaris, and collaborators, and built on [**Torcalia.jl**](https://github.com/CEID-HPCLAB/Torcalia.jl) from CEID-HPCLAB.
+Based on the original **PNDL** library from the [pi4u](https://github.com/CEID-HPCLAB/pi4u) framework (`CEID-HPCLAB/pi4u/tree/main/derivatives/pndl`), originally developed at the University of Ioannina and CSElab, ETH Zurich by Panagiotis Hadjidoukas, P. Angelikopoulos, C. Voglis, D. G. Papageorgiou, I. E. Lagaris, and collaborators, and built on [**Torcalia.jl**](https://github.com/CEID-HPCLAB/Torcalia.jl) from CEID-HPCLAB.
+
+## License
+
+`pndlDiff.jl` is free software distributed under the terms of the **GNU General Public License, version 2** (see [`COPYING`](COPYING)), matching the original PNDL library.

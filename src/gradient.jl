@@ -1,3 +1,6 @@
+# Adapted from Fortran PNDL (pi4u/derivatives/pndl) by Dimitris Metaxakis, by Dimitris Metaxakis, CEID-HPCLAB, University of Patras (December 2026).
+# Original authors: C. Voglis, I. E. Lagaris, P. E. Hadjidoukas, et al.
+# Distributed under the GNU General Public License v2.0 (see COPYING).
 """
 Internal helper that records which points need to be evaluated for each
 coordinate `i`, without calling `f` yet.

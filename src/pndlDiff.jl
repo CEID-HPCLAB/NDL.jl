@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Dimitris Metaxakis, CEID-HPCLAB, University of Patras.
+# Distributed under the GNU General Public License v2.0 (see COPYING).
 module pndlDiff
 
 import Torcalia

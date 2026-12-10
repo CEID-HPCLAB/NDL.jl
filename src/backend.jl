@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Dimitris Metaxakis, CEID-HPCLAB, University of Patras.
+# Distributed under the GNU General Public License v2.0 (see COPYING).
+
 abstract type AbstractBackend end
 
 """Run all function evaluations sequentially on one core (for debugging purposes)."""

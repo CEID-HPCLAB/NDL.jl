@@ -1,3 +1,7 @@
+# Adapted from Fortran PNDL test suite (pi4u/derivatives/pndl), December 2026.
+# Original authors: C. Voglis, I. E. Lagaris, P. E. Hadjidoukas, et al.
+# Copyright (c) 2026 Dimitris Metaxakis, CEID-HPCLAB, University of Patras.
+# Distributed under the GNU General Public License v2.0 (see COPYING).
 using Test
 using pndlDiff
 

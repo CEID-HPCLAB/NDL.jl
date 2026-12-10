@@ -1,3 +1,6 @@
+# Adapted from Fortran PNDL (pi4u/derivatives/pndl) by Dimitris Metaxakis, CEID-HPCLAB, University of Patras (December 2026).
+# Original authors: C. Voglis, I. E. Lagaris, P. E. Hadjidoukas, et al.
+# Distributed under the GNU General Public License v2.0 (see COPYING).
 struct JacColPlan
     kind::Symbol         # :FD, :BD, :CD, or :ZERO
     h::Float64
