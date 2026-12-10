@@ -1,4 +1,3 @@
-# test/runtests.jl
 using Test
 using pndlDiff
 

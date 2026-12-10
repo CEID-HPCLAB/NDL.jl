@@ -1,7 +1,6 @@
-
 abstract type AbstractBackend end
 
-"""Run all function evaluations sequentially on one core (best for debugging)."""
+"""Run all function evaluations sequentially on one core (for debugging purposes)."""
 struct SerialBackend <: AbstractBackend end
 
 """Run evaluations across local CPU threads using Julia's built-in Threads."""

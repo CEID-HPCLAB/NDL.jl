@@ -1,10 +1,9 @@
-# benchmarks/bench_highdim.jl
 import Torcalia as Torc
 using pndlEngine
 using Printf
 
 # Top-level objective function (visible to all MPI ranks).
-# Includes a ~5 ms CPU busy-loop to simulate a real black-box simulation.
+# A ~5 ms CPU busy-loop is utilized to simulate a real black-box simulation.
 function expensive_rosenbrock(x::Vector{Float64})::Float64
     t_end = time_ns() + 5_000_000  # 5 ms of simulated solver work
     acc = 0.0

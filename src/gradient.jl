@@ -1,4 +1,3 @@
-
 """
 Internal helper that records which points need to be evaluated for each
 coordinate `i`, without calling `f` yet.
@@ -50,7 +49,7 @@ function pndl_gradient(
         feps_eff^(T(0.2))
     end
 
-    # --- PHASE 1: PLAN ALL UNIQUE POINTS ---
+    # --- first step: plan all unique points ---
     points = Vector{Vector{T}}()
     plans  = Vector{GradPlan}(undef, n)
 
@@ -139,10 +138,10 @@ function pndl_gradient(
         end
     end
 
-    # --- PHASE 2: EVALUATE ALL POINTS (SERIAL OR PARALLEL) ---
+    # --- step 2: evaluate all unique points (parallel if appropriate backend is selected) ---
     fv = evaluate_batch(f, points, backend)
 
-    # --- PHASE 3: ASSEMBLE GRADIENT ---
+    # --- step 3: assemble gradient ---
     g = zeros(T, n)
     for i in 1:n
         p = plans[i]

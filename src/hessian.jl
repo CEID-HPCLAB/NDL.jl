@@ -1,6 +1,6 @@
 
 # ----------------------------------------------------------------------
-# 1. Hessian from an analytic gradient function: grd(x) -> Vector
+#    Hessian from an analytic gradient function: grd(x) -> Vector
 #    Replaces PNDL2GF, PNDL2GQ, PNDLHG, PNDLHGA
 # ----------------------------------------------------------------------
 """
@@ -43,7 +43,7 @@ function pndl_hessian_from_grad(
 end
 
 # ----------------------------------------------------------------------
-# 2. Deduplicating Point Cache for Hessian-from-F
+#    Point Cache for Hessian-from-F
 #    Replaces Fortran's manual ISTIP / WTIP / WTIP2 arrays
 # ----------------------------------------------------------------------
 struct PointCache{T<:AbstractFloat}
@@ -86,7 +86,7 @@ function request!(c::PointCache{T}, i::Int=0, di::Int=0, j::Int=0, dj::Int=0) wh
 end
 
 # ----------------------------------------------------------------------
-# 3. Hessian (and optional Gradient) directly from scalar F(x)
+#    Hessian (and optional Gradient) directly from scalar F(x)
 #    Replaces PNDL2FF, PNDL2FQ, PNDL3FF, PNDL3FQ, PNDLHF, PNDLHFA, PNDLGHFA
 # ----------------------------------------------------------------------
 """
@@ -134,7 +134,7 @@ function pndl_grad_hessian(
     con = order == 1 ? feps_eff^(one(T) / T(3)) : feps_eff^(one(T) / T(4))
     h = [compute_step(x[i], uh_v[i], con) for i in 1:n]
 
-    # --- PHASE 1: PLAN ALL UNIQUE POINTS ---
+    # --- first step: plan all unique points ---
     cache = PointCache(x, h)
     k00 = request!(cache) # f(x)
 
@@ -262,11 +262,11 @@ function pndl_grad_hessian(
         end
     end
 
-    # --- PHASE 2: EVALUATE ALL UNIQUE POINTS ---
+    # --- step 2: evaluate all unique points (parallel if appropriate backend is selected)---
     fv = evaluate_batch(f, cache.points, backend)
     f00 = fv[k00]
 
-    # --- PHASE 3: ASSEMBLE GRADIENT & HESSIAN ---
+    # --- step 3: assemble gradient & hessian ---
     G = zeros(T, n)
     H = zeros(T, n, n)
 

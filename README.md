@@ -3,9 +3,9 @@
 [![Julia](https://img.shields.io/badge/Julia-1.12-purple?logo=julia&logoColor=white)](https://julialang.org)
 ![HPC](https://img.shields.io/badge/High--Performance%20Computing-HPC-green)
 
-A Julia-native reimplementation of **PNDL (Parallel Numerical Differentiation Library)** from [`cselab/pi4u`](https://github.com/cselab/pi4u/tree/master/derivatives/pndl), built for **black-box scientific and engineering simulations** where automatic differentiation is unavailable and function evaluations must be distributed across multicore workstations or MPI clusters.
+A Julia-native reimplementation of **PNDL (Parallel Numerical Differentiation Library)** from [`CEID-HPCLAB/pi4u`](https://github.com/CEID-HPCLAB/pi4u/tree/main/derivatives/pndl), built for **black-box scientific and engineering simulations** where automatic differentiation is unavailable and function evaluations must be distributed across multicore workstations or MPI clusters.
 
-Distributed shared/distributed-memory execution is powered by [**Torcalia.jl**](https://github.com/CEID-HPCLAB/Torcalia.jl) (an MPI + Threads Asynchronous Many-Task runtime inspired by `TORC`).
+Distributed shared/distributed-memory execution is powered by [**Torcalia.jl**](https://github.com/CEID-HPCLAB/Torcalia.jl) (an MPI + Threads **Asynchronous Many-Task (AMT)** runtime inspired by `TORC`).
 
 ---
 
@@ -179,4 +179,4 @@ mpiexec -np 4 julia --project=. --threads 3,0 benchmarks/rosen.jl
 
 ## Acknowledgments
 
-Based on the original **PNDL** library (`cselab/pi4u/derivatives/pndl`) by Panagiotis Hadjidoukas, C. Voglis, I. E. Lagaris, and collaborators, and built on [**Torcalia.jl**](https://github.com/CEID-HPCLAB/Torcalia.jl) from CEID-HPCLAB.
+Based on the original **PNDL** library, which is part of the [pi4u](https://github.com/CEID-HPCLAB/pi4u) framework (`CEID-HPCLAB/pi4u/tree/main/derivatives/pndl`), by Panagiotis Hadjidoukas, P. Angelikopoulos, C. Voglis, D. G. Papageorgiou, I. E. Lagaris, and collaborators, and built on [**Torcalia.jl**](https://github.com/CEID-HPCLAB/Torcalia.jl) from CEID-HPCLAB.

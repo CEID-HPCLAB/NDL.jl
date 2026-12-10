@@ -2,7 +2,7 @@
 """
     pndl_machine_eps(::Type{T}=Float64)
 
-Matches Fortran's PNDLACC: finds the smallest power of 10 such that
+According to Fortran's PNDLACC: finds the smallest power of 10 such that
 1 + ε != 1 and 1 - ε != 1 (returns 1e-15 for Float64).
 """
 function pndl_machine_eps(::Type{T}=Float64) where {T<:AbstractFloat}
@@ -20,7 +20,7 @@ end
 """
     validate_inputs(x, xl, xu, uh, feps) -> resolved_feps
 
-Matches Fortran's PNDLARG. Checks that bounds are valid, x lies strictly
+Similar to Fortran's PNDLARG. Checks that bounds are valid, x lies strictly
 inside (xl, xu), and resolves feps == 0 to pndl_machine_eps.
 """
 function validate_inputs(
@@ -51,7 +51,7 @@ end
 """
     compute_step(xi, uhi, con)
 
-Matches PNDL's per-coordinate step size: uses user step `uhi` if nonzero,
+Uses PNDL's original per-coordinate step size. It applies the user-specified step `uhi` if nonzero,
 otherwise `con * max(abs(xi), 1.0)`.
 """
 @inline function compute_step(xi::T, uhi::T, con::T) where {T<:AbstractFloat}

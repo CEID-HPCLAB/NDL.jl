@@ -1,5 +1,3 @@
-# src/jacobian.jl
-
 struct JacColPlan
     kind::Symbol         # :FD, :BD, :CD, or :ZERO
     h::Float64
@@ -11,7 +9,7 @@ end
                   feps=0.0, backend=SerialBackend(), warn=false)
 
 Computes the M×N Jacobian matrix J[k, i] = ∂R_k / ∂x_i of a vector-valued
-function `rsd(x) -> AbstractVector` using PNDL's bound-aware stencils
+function `rsd(x) -> AbstractVector` using PNDL's stencils (with appropriate boundary handling)
 of `order` ∈ {1, 2}.
 
 Returns `(jac, noc, active)` where `active[i]` is `false` if variable `i`
@@ -40,7 +38,7 @@ function pndl_jacobian(
     feps_eff = validate_inputs(x, xl_v, xu_v, uh_v, feps)
     con = order == 1 ? sqrt(feps_eff) : feps_eff^(one(T) / T(3))
 
-    # --- PHASE 1: PLAN ALL EVALUATION POINTS ---
+    # --- step 1: plan all evaluation points ---
     points = Vector{Vector{T}}()
     plans  = Vector{JacColPlan}(undef, n)
     active = trues(n)
@@ -100,7 +98,7 @@ function pndl_jacobian(
         end
     end
 
-    # --- PHASE 2: EVALUATE BATCH ---
+    # --- step 2: evaluate batch (parallel if appropriate backend is selected) ---
     # Edge case: if every variable was confined, evaluate once to learn output length M
     if isempty(points)
         m = length(rsd(Vector{T}(x)))
@@ -109,7 +107,7 @@ function pndl_jacobian(
     rv = evaluate_batch(rsd, points, backend)
     m = length(rv[1])
 
-    # --- PHASE 3: ASSEMBLE JACOBIAN ---
+    # --- step 3: assemble jacobians ---
     J = zeros(T, m, n)
     for i in 1:n
         p = plans[i]
