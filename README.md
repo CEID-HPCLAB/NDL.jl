@@ -1,4 +1,4 @@
-# pndlDiff.jl
+# PNDL.jl
 
 [![Julia](https://img.shields.io/badge/Julia-1.12-purple?logo=julia&logoColor=white)](https://julialang.org)
 ![HPC](https://img.shields.io/badge/High--Performance%20Computing-HPC-green)
@@ -31,19 +31,22 @@ Distributed shared/distributed-memory execution is powered by [**Torcalia.jl**](
 
 ## Installation
 
-`pndlDiff.jl` requires **Julia 1.11 or 1.12** and a local checkout of [`Torcalia.jl`](https://github.com/CEID-HPCLAB/Torcalia.jl).
+`PNDL.jl` requires **Julia 1.11 or 1.12**. Because `Project.toml` specifies [`Torcalia.jl`](https://github.com/CEID-HPCLAB/Torcalia.jl) in its `[sources]` table, `Pkg` automatically fetches both `Torcalia` and `MPI` when instantiating `PNDL.jl` directly.
 
+### Option 1: Clone and Run Locally (Recommended for Tests & Benchmarks)
 ```bash
-git clone https://github.com/CEID-HPCLAB/Torcalia.jl.git
+git clone https://github.com/CEID-HPCLAB/PNDL.jl.git
+cd PNDL.jl
+julia --project=. -e 'using Pkg; Pkg.instantiate()'
 ```
 
-From the root of `pndlDiff.jl`, open `julia --project=.` and link `Torcalia`:
+### Option 2: Add to Another Project
+Because `Torcalia.jl` is not yet in the General registry, add `Torcalia` first so `Pkg` can resolve `PNDL`'s dependency:
 
 ```julia
 using Pkg
-Pkg.develop(path = "/path/to/Torcalia.jl/Torcalia")
-Pkg.add("MPI")
-Pkg.instantiate()
+Pkg.add(url = "https://github.com/CEID-HPCLAB/Torcalia.jl.git", subdir = "Torcalia")
+Pkg.add(url = "https://github.com/CEID-HPCLAB/PNDL.jl.git")
 ```
 
 *(Optional)* To use a system MPI installation (e.g., MPICH or OpenMPI) instead of `MPI.jl`'s default JLL binary:
@@ -63,7 +66,7 @@ MPIPreferences.use_system_binary(;
 ### 1. Local Execution (`SerialBackend` / `ThreadsBackend`)
 
 ```julia
-using pndlDiff
+using PNDL
 
 f(x) = x[1]^2 * sin(x[2]) + exp(x[1]) * cos(x[2])^2
 x = [-1.0, 1.0]
@@ -84,7 +87,7 @@ Define the objective function at **top level** (outside `main()`) so every MPI r
 ```julia
 # example_mpi.jl
 import Torcalia as Torc
-using pndlDiff
+using PNDL
 
 f_obj(x) = sum(100.0 * (x[i+1] - x[i]^2)^2 + (1.0 - x[i])^2 for i in 1:(length(x) - 1))
 
@@ -171,9 +174,9 @@ mpiexec -np 4 julia --project=. --threads 3,0 benchmarks/rosen.jl
 
 ---
 
-## When to Use `pndlDiff.jl`
+## When to Use `PNDL.jl`
 
-* **Use `pndlDiff.jl`** when differentiating **black-box, legacy, external, or noisy functions** (CFD/FEA solvers, compiled C/Fortran binaries, stochastic simulations) with $N \sim 1\text{–}500$ parameters where evaluations are expensive and parallelizable across an MPI cluster.
+* **Use `PNDL.jl`** when differentiating **black-box, legacy, external, or noisy functions** (CFD/FEA solvers, compiled C/Fortran binaries, stochastic simulations) with $N \sim 1\text{–}500$ parameters where evaluations are expensive and parallelizable across an MPI cluster.
 * **Use Automatic Differentiation** (`ForwardDiff.jl`, `Enzyme.jl`, `Mooncake.jl`) instead if your model is pure, smooth Julia code or has thousands to millions of parameters.
 
 ---
@@ -184,4 +187,4 @@ Based on the original **PNDL** library from the [pi4u](https://github.com/CEID-H
 
 ## License
 
-`pndlDiff.jl` is free software distributed under the terms of the **GNU General Public License, version 2** (see [`COPYING`](COPYING)), matching the original PNDL library.
+`PNDL.jl` is free software distributed under the terms of the **GNU General Public License, version 2** (see [`COPYING`](COPYING)), matching the original PNDL library.

@@ -3,7 +3,7 @@
 # Copyright (c) 2026 Dimitris Metaxakis, CEID-HPCLAB, University of Patras.
 # Distributed under the GNU General Public License v2.0 (see COPYING).
 using Test
-using pndlDiff
+using PNDL
 
 relerr(fn, fa) = abs(fn - fa) / max(1.0, abs(fa))
 
@@ -38,7 +38,7 @@ function rosenbrock_hess(x::AbstractVector{T}) where {T}
     return H
 end
 
-@testset "pndlDiff.jl Full Test Suite" begin
+@testset "PNDL.jl Full Test Suite" begin
 
     @testset "TEST1: Gradients (pt1.f / t1.out)" begin
         funcs = [
