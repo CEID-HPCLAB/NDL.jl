@@ -1,14 +1,14 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)"
-      srcset="https://ghrb.waren.build/render/banner?header=%21%5Bicon+src%3D%22https%3A%2F%2Fraw.githubusercontent.com%2FCEID-HPCLAB%2FNDL.jl%2Fmain%2Fdocs%2FLogo_dark.png%22+w%3D%22130%25%22%5D+NDL.jl&bg=161B22-21262D&color=E6EDF3&headerfont=Fraunces">
+      srcset="https://ghrb.waren.build/render/banner?header=%21%5Bicon+src%3D%22https%3A%2F%2Fraw.githubusercontent.com%2FCEID-HPCLAB%2FNDL.jl%2Fmain%2Fdocs%2Fspacer.png%22+w%3D%22217px%22+h%3D%221px%22%5D+NDL.jl&images=%5B%7B%22src%22%3A%22https%3A%2F%2Fraw.githubusercontent.com%2FCEID-HPCLAB%2FNDL.jl%2Fmain%2Fdocs%2FLogo_dark.png%22%2C%22x%22%3A203.6%2C%22y%22%3A42.2%2C%22w%22%3A217.3%2C%22h%22%3A182.8%7D%5D&bg=161B22-21262D&color=E6EDF3&headerfont=Fraunces">
     <source media="(prefers-color-scheme: light)"
-      srcset="https://ghrb.waren.build/render/banner?header=%21%5Bicon+src%3D%22https%3A%2F%2Fraw.githubusercontent.com%2FCEID-HPCLAB%2FNDL.jl%2Fmain%2Fdocs%2FLogo_light.png%22+w%3D%22130%25%22%5D+NDL.jl&bg=F6F9FD-E8F0FA&color=1F2328&headerfont=Fraunces">
+      srcset="https://ghrb.waren.build/render/banner?header=%21%5Bicon+src%3D%22https%3A%2F%2Fraw.githubusercontent.com%2FCEID-HPCLAB%2FNDL.jl%2Fmain%2Fdocs%2Fspacer.png%22+w%3D%22217px%22+h%3D%221px%22%5D+NDL.jl&images=%5B%7B%22src%22%3A%22https%3A%2F%2Fraw.githubusercontent.com%2FCEID-HPCLAB%2FNDL.jl%2Fmain%2Fdocs%2FLogo_light.png%22%2C%22x%22%3A203.6%2C%22y%22%3A42.2%2C%22w%22%3A217.3%2C%22h%22%3A182.8%7D%5D&bg=F6F9FD-E8F0FA&color=1F2328&headerfont=Fraunces">
     <img alt="NDL.jl" width="100%"
-      src="https://ghrb.waren.build/render/banner?header=%21%5Bicon+src%3D%22https%3A%2F%2Fraw.githubusercontent.com%2FCEID-HPCLAB%2FNDL.jl%2Fmain%2Fdocs%2FLogo_light.png%22+w%3D%22130%25%22%5D+NDL.jl&bg=F6F9FD-E8F0FA&color=1F2328&headerfont=Fraunces">
+      src="https://ghrb.waren.build/render/banner?header=%21%5Bicon+src%3D%22https%3A%2F%2Fraw.githubusercontent.com%2FCEID-HPCLAB%2FNDL.jl%2Fmain%2Fdocs%2Fspacer.png%22+w%3D%22217px%22+h%3D%221px%22%5D+NDL.jl&images=%5B%7B%22src%22%3A%22https%3A%2F%2Fraw.githubusercontent.com%2FCEID-HPCLAB%2FNDL.jl%2Fmain%2Fdocs%2FLogo_light.png%22%2C%22x%22%3A203.6%2C%22y%22%3A42.2%2C%22w%22%3A217.3%2C%22h%22%3A182.8%7D%5D&bg=F6F9FD-E8F0FA&color=1F2328&headerfont=Fraunces">
   </picture>
 </p>
-
+ 
 # NDL.jl: A Julia Package for Distributed Numerical Differentiation
 
 [![Julia](https://img.shields.io/badge/Julia-1.12-purple?logo=julia&logoColor=white)](https://julialang.org)
@@ -20,7 +20,7 @@
 
 **NDL.jl** is a Julia-native implementation of **`NDL (Numerical Differentiation Library)`** from [`CEID-HPCLAB/pi4u`](https://github.com/CEID-HPCLAB/pi4u/tree/main/derivatives/pndl), designed for **black-box scientific and engineering simulations** where automatic differentiation is unavailable and function evaluations must be distributed across multi-core workstations or multi-node clusters.
 
-At its core, NDL.jl is built on top of [**Torcalia.jl**](https://github.com/CEID-HPCLAB/Torcalia.jl), an MPI + X Asynchronous Many-Task (AMT) runtime system inspired by [TORC](https://ieeexplore.ieee.org/document/6169554), enabling execution across both shared and distributed memory platforms.
+At its core, NDL.jl is built on top of [**Torcalia.jl**](https://github.com/CEID-HPCLAB/Torcalia.jl), an MPI + X asynchronous many-task (AMT) runtime system inspired by [TORC](https://ieeexplore.ieee.org/document/6169554), enabling execution across both shared and distributed memory platforms.
 
 > [!NOTE]
 > For a detailed description of the original NDL Fortran library, we refer the reader to the two original papers [[1](https://doi.org/10.1016/j.cpc.2009.02.004), [2](https://doi.org/10.1016/j.cpc.2014.04.002)], both published in *Computer Physics Communications*.
