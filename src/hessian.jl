@@ -7,7 +7,7 @@
 #    Replaces PNDL2GF, PNDL2GQ, PNDLHG, PNDLHGA
 # ----------------------------------------------------------------------
 """
-    pndl_hessian_from_grad(grd, x; order=2, xl=nothing, xu=nothing, uh=nothing,
+    ndl_hessian_from_grad(grd, x; order=2, xl=nothing, xu=nothing, uh=nothing,
                            feps=0.0, backend=SerialBackend(), warn=false)
 
 Computes the symmetric N×N Hessian matrix by differentiating the analytic
@@ -15,7 +15,7 @@ gradient function `grd(x)` using `order` ∈ {1, 2}.
 
 Returns `(hess, noc)`.
 """
-function pndl_hessian_from_grad(
+function ndl_hessian_from_grad(
     grd,
     x::AbstractVector{T};
     order::Int = 2,
@@ -26,7 +26,7 @@ function pndl_hessian_from_grad(
     backend::AbstractBackend = SerialBackend(),
     warn::Bool = false,
 ) where {T<:AbstractFloat}
-    res = pndl_jacobian(grd, x; order=order, xl=xl, xu=xu, uh=uh,
+    res = ndl_jacobian(grd, x; order=order, xl=xl, xu=xu, uh=uh,
                         feps=feps, backend=backend, warn=warn)
     J = res.jac
     active = res.active
@@ -93,19 +93,19 @@ end
 #    Replaces PNDL2FF, PNDL2FQ, PNDL3FF, PNDL3FQ, PNDLHF, PNDLHFA, PNDLGHFA
 # ----------------------------------------------------------------------
 """
-    pndl_hessian(f, x; order=2, xl=nothing, xu=nothing, uh=nothing,
+    ndl_hessian(f, x; order=2, xl=nothing, xu=nothing, uh=nothing,
                  feps=0.0, backend=SerialBackend(), warn=false)
 
 Computes the symmetric N×N Hessian matrix of scalar function `f(x)` using
 `order` ∈ {1, 2}. Returns `(hess, noc)`.
 """
-function pndl_hessian(f, x::AbstractVector{T}; kwargs...) where {T<:AbstractFloat}
-    res = pndl_grad_hessian(f, x; kwargs...)
+function ndl_hessian(f, x::AbstractVector{T}; kwargs...) where {T<:AbstractFloat}
+    res = ndl_grad_hessian(f, x; kwargs...)
     return (hess = res.hess, noc = res.noc)
 end
 
 """
-    pndl_grad_hessian(f, x; order=2, xl=nothing, xu=nothing, uh=nothing,
+    ndl_grad_hessian(f, x; order=2, xl=nothing, xu=nothing, uh=nothing,
                       feps=0.0, backend=SerialBackend(), warn=false)
 
 Computes both the gradient vector and the symmetric N×N Hessian matrix of
@@ -113,7 +113,7 @@ Computes both the gradient vector and the symmetric N×N Hessian matrix of
 
 Returns `(grad, hess, noc)`.
 """
-function pndl_grad_hessian(
+function ndl_grad_hessian(
     f,
     x::AbstractVector{T};
     order::Int = 2,
@@ -125,7 +125,7 @@ function pndl_grad_hessian(
     warn::Bool = false,
 ) where {T<:AbstractFloat}
     order in (1, 2) ||
-        throw(ArgumentError("PNDL (IERR=1): Hessian order must be 1 or 2; got $order."))
+        throw(ArgumentError("NDL (IERR=1): Hessian order must be 1 or 2; got $order."))
 
     n = length(x)
     big = T(1e300)
@@ -152,7 +152,7 @@ function pndl_grad_hessian(
             elseif ti - 2 * hi > xl_v[i]
                 diag_plans[i] = (:BD, (request!(cache, i, -1), request!(cache, i, -2), 0))
             else
-                warn && @warn "PNDL: Variable $i is confined in a very small interval. Setting derivative to zero."
+                warn && @warn "NDL: Variable $i is confined in a very small interval. Setting derivative to zero."
                 diag_plans[i] = (:ZERO, (0, 0, 0))
             end
         else # order == 2
@@ -163,7 +163,7 @@ function pndl_grad_hessian(
             elseif ti - 3 * hi > xl_v[i]
                 diag_plans[i] = (:BD, (request!(cache, i, -1), request!(cache, i, -2), request!(cache, i, -3)))
             else
-                warn && @warn "PNDL: Variable $i is confined in a very small interval. Setting derivative to zero."
+                warn && @warn "NDL: Variable $i is confined in a very small interval. Setting derivative to zero."
                 diag_plans[i] = (:ZERO, (0, 0, 0))
             end
         end

@@ -1,4 +1,4 @@
-name = "PNDL"
+name = "NDL"
 uuid = "b7e2c4a1-9f3d-4c8e-a1b2-5d6e7f8091a2"
 version = "0.1.0"
 
@@ -8,13 +8,19 @@ MPIPreferences = "3da0fdf6-3ccc-4f1b-acd9-58baa6c99267"
 Torcalia = "16cf1e7d-f62f-4567-909e-e9838ca534eb"
 
 [sources]
-Torcalia = {rev = "v0.1.0", subdir = "Torcalia", url = "https://github.com/CEID-HPCLAB/Torcalia.jl"}
+Torcalia = {rev = "v0.1.1", subdir = "Torcalia", url = "https://github.com/CEID-HPCLAB/Torcalia.jl"}
 
 [compat]
+Aqua = "0.8"
 MPI = "0.20.29"
+MPIPreferences = "0.1"
+Test = "1"
+Torcalia = "0.1"
+julia = "1.11"
 
 [extras]
+Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
-test = ["Test"]
+test = ["Aqua", "Test"]

@@ -8,7 +8,7 @@ struct JacColPlan
 end
 
 """
-    pndl_jacobian(rsd, x; order=2, xl=nothing, xu=nothing, uh=nothing,
+    ndl_jacobian(rsd, x; order=2, xl=nothing, xu=nothing, uh=nothing,
                   feps=0.0, backend=SerialBackend(), warn=false)
 
 Computes the M×N Jacobian matrix J[k, i] = ∂R_k / ∂x_i of a vector-valued
@@ -18,7 +18,7 @@ of `order` ∈ {1, 2}.
 Returns `(jac, noc, active)` where `active[i]` is `false` if variable `i`
 was confined in too small an interval (used when symmetrizing Hessians).
 """
-function pndl_jacobian(
+function ndl_jacobian(
     rsd,
     x::AbstractVector{T};
     order::Int = 2,
@@ -30,7 +30,7 @@ function pndl_jacobian(
     warn::Bool = false,
 ) where {T<:AbstractFloat}
     order in (1, 2) ||
-        throw(ArgumentError("PNDL (IERR=1): Jacobian order must be 1 or 2; got $order."))
+        throw(ArgumentError("NDL (IERR=1): Jacobian order must be 1 or 2; got $order."))
 
     n = length(x)
     big = T(1e300)
@@ -75,7 +75,7 @@ function pndl_jacobian(
                 plans[i] = JacColPlan(:BD, hi, (f0_idx, i1, 0))
             else
                 active[i] = false
-                warn && @warn "PNDL: Variable $i is confined in a very small interval. Setting derivative to zero."
+                warn && @warn "NDL: Variable $i is confined in a very small interval. Setting derivative to zero."
                 plans[i] = JacColPlan(:ZERO, hi, (0, 0, 0))
             end
         else # order == 2
@@ -95,7 +95,7 @@ function pndl_jacobian(
                 plans[i] = JacColPlan(:BD, hi, (i0, im, imm))
             else
                 active[i] = false
-                warn && @warn "PNDL: Variable $i is confined in a very small interval. Setting derivative to zero."
+                warn && @warn "NDL: Variable $i is confined in a very small interval. Setting derivative to zero."
                 plans[i] = JacColPlan(:ZERO, hi, (0, 0, 0))
             end
         end

@@ -2,7 +2,7 @@
 # Distributed under the GNU General Public License v2.0 (see COPYING).
 
 import Torcalia as Torc
-using pndlEngine
+using NDL
 using Printf
 
 # Top-level objective function (visible to all MPI ranks).
@@ -43,13 +43,13 @@ function main()
     Torc.enable_stealing()
 
     println("="^70)
-    @printf("PNDL High-Dimensional Hessian Benchmark (N = %d, expected NOC = %d)\n", N, 2 * N^2 + 1)
+    @printf("NDL High-Dimensional Hessian Benchmark (N = %d, expected NOC = %d)\n", N, 2 * N^2 + 1)
     @printf("Resources: %d MPI node(s) × %d worker thread(s)/node = %d total workers\n",
             Torc.num_nodes(), Torc.num_local_workers(), Torc.num_workers())
     println("="^70)
 
     # Warmup (triggers JIT compilation on workers)
-    _ = pndl_gradient(expensive_rosenbrock, x[1:2]; order=1, backend=TorcaliaBackend())
+    _ = ndl_gradient(expensive_rosenbrock, x[1:2]; order=1, backend=TorcaliaBackend())
 
     # Estimate baseline single-core serial time from 10 evaluations
     t_s = @elapsed for _ in 1:10
@@ -66,7 +66,7 @@ function main()
 
     for (label, backend) in configs
         t0 = Torc.gettime()
-        res = pndl_hessian(expensive_rosenbrock, x; order=2, backend=backend)
+        res = ndl_hessian(expensive_rosenbrock, x; order=2, backend=backend)
         elapsed = Torc.gettime() - t0
         err = maximum(relerr.(res.hess, Ha))
         speedup = est_serial / elapsed

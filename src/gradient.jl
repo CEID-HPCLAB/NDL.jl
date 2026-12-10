@@ -12,7 +12,7 @@ struct GradPlan
 end
 
 """
-    pndl_gradient(f, x; order=2, xl=nothing, xu=nothing, uh=nothing,
+    ndl_gradient(f, x; order=2, xl=nothing, xu=nothing, uh=nothing,
                   feps=0.0, backend=SerialBackend(), warn=false)
 
 Computes the numerical gradient of scalar function `f(x)` using PNDL's
@@ -21,7 +21,7 @@ bound-aware finite-difference stencils of `order` ∈ {1, 2, 4}.
 Returns a NamedTuple `(grad, noc)` containing the gradient vector and
 the exact number of function evaluations performed.
 """
-function pndl_gradient(
+function ndl_gradient(
     f,
     x::AbstractVector{T};
     order::Int = 2,
@@ -33,7 +33,7 @@ function pndl_gradient(
     warn::Bool = false,
 ) where {T<:AbstractFloat}
     order in (1, 2, 4) ||
-        throw(ArgumentError("PNDL (IERR=1): Gradient order must be 1, 2, or 4; got $order."))
+        throw(ArgumentError("NDL (IERR=1): Gradient order must be 1, 2, or 4; got $order."))
 
     n = length(x)
     big = T(1e300)
@@ -87,7 +87,7 @@ function pndl_gradient(
                 i1 = add_point!(i, xm)
                 plans[i] = GradPlan(:BD, hi, (f0_idx, i1, 0, 0, 0))
             else
-                warn && @warn "PNDL: Variable $i is confined in a very small interval. Setting derivative to zero."
+                warn && @warn "NDL: Variable $i is confined in a very small interval. Setting derivative to zero."
                 plans[i] = GradPlan(:ZERO, hi, (0, 0, 0, 0, 0))
             end
 
@@ -107,7 +107,7 @@ function pndl_gradient(
                 imm = add_point!(i, xi - 2 * hi)
                 plans[i] = GradPlan(:BD, hi, (i0, im, imm, 0, 0))
             else
-                warn && @warn "PNDL: Variable $i is confined in a very small interval. Setting derivative to zero."
+                warn && @warn "NDL: Variable $i is confined in a very small interval. Setting derivative to zero."
                 plans[i] = GradPlan(:ZERO, hi, (0, 0, 0, 0, 0))
             end
 
@@ -135,7 +135,7 @@ function pndl_gradient(
                 i8m = add_point!(i, xi - 8 * hi)
                 plans[i] = GradPlan(:BD, hi, (i0, im, i2m, i4m, i8m))
             else
-                warn && @warn "PNDL: Variable $i is confined in a very small interval. Setting derivative to zero."
+                warn && @warn "NDL: Variable $i is confined in a very small interval. Setting derivative to zero."
                 plans[i] = GradPlan(:ZERO, hi, (0, 0, 0, 0, 0))
             end
         end
