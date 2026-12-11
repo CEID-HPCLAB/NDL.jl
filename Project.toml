@@ -8,7 +8,7 @@ MPIPreferences = "3da0fdf6-3ccc-4f1b-acd9-58baa6c99267"
 Torcalia = "16cf1e7d-f62f-4567-909e-e9838ca534eb"
 
 [sources]
-Torcalia = {rev = "v0.1.1", subdir = "Torcalia", url = "https://github.com/CEID-HPCLAB/Torcalia.jl"}
+Torcalia = {rev = "v0.1.2", subdir = "Torcalia", url = "https://github.com/CEID-HPCLAB/Torcalia.jl"}
 
 [compat]
 Aqua = "0.8"
